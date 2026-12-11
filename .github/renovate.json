@@ -2,8 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "github>UnstoppableMango/renovate-config",
-    "github>UnstoppableMango/renovate-config:nix",
-    "schedule:monthly"
+    "github>UnstoppableMango/renovate-config:nix"
   ],
   "ignoreDeps": [
     "github.com/unmango/aferox"
