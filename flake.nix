@@ -15,6 +15,15 @@
       url = "github:nix-community/gomod2nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    mangonix = {
+      url = "github:UnstoppableMango/nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.treefmt-nix.follows = "treefmt-nix";
+      inputs.gomod2nix.follows = "gomod2nix";
+      inputs.systems.follows = "systems";
+    };
   };
 
   outputs =
@@ -23,6 +32,7 @@
       systems = import inputs.systems;
 
       imports = [
+        inputs.mangonix.flakeModules.ci
         inputs.systems.flakeModule
         inputs.treefmt-nix.flakeModule
         ./containerregistry
