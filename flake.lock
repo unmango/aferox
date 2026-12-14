@@ -102,11 +102,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797131691,
-        "narHash": "sha256-BZ8PcqbaS/Qu4cNwB/vHwQ7xdRjnGah+4evhYBXIEus=",
+        "lastModified": 1797232942,
+        "narHash": "sha256-2OSTmUg51+TygERLytVaugFdGcifNtpp+lpS9ImjSaM=",
         "owner": "UnstoppableMango",
         "repo": "nix",
-        "rev": "b100fc34bd3a9685d77558f8d28baac8ac8f15b0",
+        "rev": "c305cd68fe98dbcaecbb9b3d2c9be4d601c4abfd",
         "type": "github"
       },
       "original": {
