@@ -128,4 +128,22 @@ var _ = Describe("Copy", func() {
 
 		Expect(err).To(MatchError(ContainSubstring("create test.txt")))
 	})
+
+	It("should error when a src file can't be opened", func() {
+		src := failOpen{afero.NewMemMapFs()}
+		Expect(afero.WriteFile(src, "test.txt", []byte("testing"), os.ModePerm)).To(Succeed())
+
+		err := internal.Copy(src, afero.NewMemMapFs())
+
+		Expect(err).To(MatchError(os.ErrPermission))
+	})
 })
+
+type failOpen struct{ afero.Fs }
+
+func (f failOpen) Open(name string) (afero.File, error) {
+	if name == "test.txt" {
+		return nil, os.ErrPermission
+	}
+	return f.Fs.Open(name)
+}

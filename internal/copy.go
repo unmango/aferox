@@ -38,8 +38,9 @@ func copyFile(src, dest afero.Fs, path string) error {
 	if err != nil {
 		return fmt.Errorf("create %s: %w", path, err)
 	}
+	defer w.Close()
+
 	if _, err := io.Copy(w, r); err != nil {
-		w.Close()
 		return fmt.Errorf("copy %s: %w", path, err)
 	}
 
