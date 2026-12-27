@@ -7,8 +7,8 @@ tool github.com/onsi/ginkgo/v2/ginkgo
 require (
 	buf.build/gen/go/unmango/protofs/grpc/go v1.6.2-20261121000700-2554c633744a.1
 	buf.build/gen/go/unmango/protofs/protocolbuffers/go v1.36.12-20261121000700-2554c633744a.2
-	github.com/onsi/ginkgo/v2 v2.40.2
-	github.com/onsi/gomega v1.47.4
+	github.com/onsi/ginkgo/v2 v2.40.5
+	github.com/onsi/gomega v1.47.6
 	github.com/spf13/afero v1.16.1
 	google.golang.org/grpc v1.86.0
 	google.golang.org/protobuf v1.36.12
@@ -21,7 +21,7 @@ require (
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-task/slim-sprig/v3 v3.0.0 // indirect
 	github.com/google/go-cmp v0.7.0 // indirect
-	github.com/google/pprof v0.0.0-20261213200306-ca7c90aa472b // indirect
+	github.com/google/pprof v0.0.0-20261226191747-6a9d7e0fa8d5 // indirect
 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
 	github.com/stretchr/testify v1.11.1 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
