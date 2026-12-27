@@ -28,7 +28,7 @@ var _ = Describe("First", func() {
 			_, err := fsys.Create("test.txt")
 			Expect(err).NotTo(HaveOccurred())
 
-			info, err := aferox.StatFirst(fsys, "")
+			info, err := aferox.StatFirst(fsys, ".")
 
 			Expect(err).NotTo(HaveOccurred())
 			Expect(info.Name()).To(Equal("test.txt"))
@@ -36,10 +36,10 @@ var _ = Describe("First", func() {
 
 		It("should stat an Fs with a single directory", func() {
 			fsys := afero.NewMemMapFs()
-			err := fsys.Mkdir("test", os.ModeDir)
+			err := fsys.Mkdir("test", os.ModePerm)
 			Expect(err).NotTo(HaveOccurred())
 
-			info, err := aferox.StatFirst(fsys, "")
+			info, err := aferox.StatFirst(fsys, ".")
 
 			Expect(err).NotTo(HaveOccurred())
 			Expect(info.Name()).To(Equal("test"))
@@ -52,7 +52,7 @@ var _ = Describe("First", func() {
 			_, err = fsys.Create("oops.txt")
 			Expect(err).NotTo(HaveOccurred())
 
-			_, err = aferox.StatFirst(fsys, "")
+			_, err = aferox.StatFirst(fsys, ".")
 
 			Expect(err).NotTo(HaveOccurred())
 		})
@@ -60,7 +60,7 @@ var _ = Describe("First", func() {
 		It("should error when Fs contains no files", func() {
 			fsys := afero.NewMemMapFs()
 
-			_, err := aferox.StatFirst(fsys, "")
+			_, err := aferox.StatFirst(fsys, ".")
 
 			Expect(err).To(HaveOccurred())
 		})
@@ -76,11 +76,11 @@ var _ = Describe("First", func() {
 		When("SkipDirs is provided", func() {
 			It("should stat the first file", func() {
 				fsys := afero.NewMemMapFs()
-				err := fsys.Mkdir("test", os.ModeDir)
+				err := fsys.Mkdir("test", os.ModePerm)
 				Expect(err).NotTo(HaveOccurred())
 				_, err = fsys.Create("test/test.txt")
 
-				info, err := aferox.StatFirst(fsys, "", aferox.SkipDirs)
+				info, err := aferox.StatFirst(fsys, ".", aferox.SkipDirs)
 
 				Expect(err).NotTo(HaveOccurred())
 				Expect(info.Name()).To(Equal("test.txt"))
@@ -88,9 +88,9 @@ var _ = Describe("First", func() {
 
 			It("should error when only directories exist", func() {
 				fsys := afero.NewMemMapFs()
-				err := fsys.Mkdir("test", os.ModeDir)
+				err := fsys.Mkdir("test", os.ModePerm)
 
-				_, err = aferox.StatFirst(fsys, "", aferox.SkipDirs)
+				_, err = aferox.StatFirst(fsys, ".", aferox.SkipDirs)
 
 				Expect(err).To(HaveOccurred())
 			})
@@ -103,7 +103,7 @@ var _ = Describe("First", func() {
 			_, err := fsys.Create("test.txt")
 			Expect(err).NotTo(HaveOccurred())
 
-			info, err := aferox.OpenFirst(fsys, "")
+			info, err := aferox.OpenFirst(fsys, ".")
 
 			Expect(err).NotTo(HaveOccurred())
 			Expect(info.Name()).To(Equal("test.txt"))
@@ -111,10 +111,10 @@ var _ = Describe("First", func() {
 
 		It("should open in an Fs with a single directory", func() {
 			fsys := afero.NewMemMapFs()
-			err := fsys.Mkdir("test", os.ModeDir)
+			err := fsys.Mkdir("test", os.ModePerm)
 			Expect(err).NotTo(HaveOccurred())
 
-			info, err := aferox.OpenFirst(fsys, "")
+			info, err := aferox.OpenFirst(fsys, ".")
 
 			Expect(err).NotTo(HaveOccurred())
 			Expect(info.Name()).To(Equal("test"))
@@ -127,7 +127,7 @@ var _ = Describe("First", func() {
 			_, err = fsys.Create("oops.txt")
 			Expect(err).NotTo(HaveOccurred())
 
-			_, err = aferox.OpenFirst(fsys, "")
+			_, err = aferox.OpenFirst(fsys, ".")
 
 			Expect(err).NotTo(HaveOccurred())
 		})
@@ -135,7 +135,7 @@ var _ = Describe("First", func() {
 		It("should error when Fs contains no files", func() {
 			fsys := afero.NewMemMapFs()
 
-			_, err := aferox.OpenFirst(fsys, "")
+			_, err := aferox.OpenFirst(fsys, ".")
 
 			Expect(err).To(HaveOccurred())
 		})
@@ -143,11 +143,11 @@ var _ = Describe("First", func() {
 		When("SkipDirs is provided", func() {
 			It("should stat the first file", func() {
 				fsys := afero.NewMemMapFs()
-				err := fsys.Mkdir("test", os.ModeDir)
+				err := fsys.Mkdir("test", os.ModePerm)
 				Expect(err).NotTo(HaveOccurred())
 				_, err = fsys.Create("test/test.txt")
 
-				info, err := aferox.OpenFirst(fsys, "", aferox.SkipDirs)
+				info, err := aferox.OpenFirst(fsys, ".", aferox.SkipDirs)
 
 				Expect(err).NotTo(HaveOccurred())
 				Expect(info.Name()).To(Equal("test/test.txt"))
@@ -155,9 +155,9 @@ var _ = Describe("First", func() {
 
 			It("should error when only directories exist", func() {
 				fsys := afero.NewMemMapFs()
-				err := fsys.Mkdir("test", os.ModeDir)
+				err := fsys.Mkdir("test", os.ModePerm)
 
-				_, err = aferox.OpenFirst(fsys, "", aferox.SkipDirs)
+				_, err = aferox.OpenFirst(fsys, ".", aferox.SkipDirs)
 
 				Expect(err).To(HaveOccurred())
 			})
@@ -178,7 +178,7 @@ var _ = Describe("First", func() {
 
 			fs := &failingOpenFs{Fs: baseFs}
 
-			_, err = aferox.OpenFirst(fs, "")
+			_, err = aferox.OpenFirst(fs, ".")
 
 			Expect(err).To(HaveOccurred())
 			Expect(err.Error()).To(ContainSubstring("open failed"))

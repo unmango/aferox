@@ -1,7 +1,7 @@
 package content
 
 import (
-	"github.com/google/go-github/v86/github"
+	"github.com/google/go-github/v94/github"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

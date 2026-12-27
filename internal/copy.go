@@ -8,12 +8,12 @@ import (
 )
 
 func Copy(src, dest afero.Fs) error {
-	return afero.Walk(src, "",
+	return afero.Walk(src, ".",
 		func(path string, info fs.FileInfo, err error) error {
 			if err != nil {
 				return err
 			}
-			if path == "" {
+			if path == "." {
 				return nil // Skip root
 			}
 			if info.IsDir() {
