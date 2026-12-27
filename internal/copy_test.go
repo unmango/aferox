@@ -118,4 +118,14 @@ var _ = Describe("Copy", func() {
 		Expect(stat.IsDir()).To(BeTrueBecause("the second directory is created"))
 		Expect(dest).To(gfs.ContainFileWithBytes("test/other/test3.txt", []byte("testing3")))
 	})
+
+	It("should error when dest rejects a file", func() {
+		src := afero.NewMemMapFs()
+		Expect(afero.WriteFile(src, "test.txt", []byte("testing"), os.ModePerm)).To(Succeed())
+		dest := afero.NewReadOnlyFs(afero.NewMemMapFs())
+
+		err := internal.Copy(src, dest)
+
+		Expect(err).To(MatchError(ContainSubstring("create test.txt")))
+	})
 })
