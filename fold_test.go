@@ -17,7 +17,7 @@ var _ = Describe("Fold", func() {
 		Expect(err).NotTo(HaveOccurred())
 		var count int
 
-		res, err := aferox.Fold(fsys, "",
+		res, err := aferox.Fold(fsys, ".",
 			func(path string, info fs.FileInfo, acc int, err error) (int, error) {
 				return acc + 1, err
 			},

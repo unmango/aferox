@@ -5,7 +5,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/google/go-github/v86/github"
+	"github.com/google/go-github/v94/github"
 )
 
 type FileInfo struct {

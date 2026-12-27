@@ -93,7 +93,7 @@ func (e *beEquivalentToFs) Match(actual interface{}) (success bool, err error) {
 	}
 
 	failures := []error{}
-	err = afero.Walk(e.expected, "",
+	err = afero.Walk(e.expected, ".",
 		func(path string, info fs.FileInfo, err error) error {
 			if err != nil {
 				return err

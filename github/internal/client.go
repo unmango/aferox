@@ -1,17 +1,20 @@
 package internal
 
 import (
-	"net/http"
 	"os"
 
-	"github.com/google/go-github/v86/github"
+	"github.com/google/go-github/v94/github"
 )
 
 func DefaultClient() *github.Client {
-	client := github.NewClient(http.DefaultClient)
+	var opts []github.ClientOptionsFunc
+	if token := os.Getenv("GITHUB_TOKEN"); token != "" {
+		opts = append(opts, github.WithAuthToken(token))
+	}
 
-	if token, ok := os.LookupEnv("GITHUB_TOKEN"); ok {
-		client = client.WithAuthToken(token)
+	client, err := github.NewClient(opts...)
+	if err != nil {
+		panic(err) // Unreachable: a non-empty token is the only option.
 	}
 
 	return client

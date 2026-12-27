@@ -142,7 +142,7 @@ var _ = Describe("Fs", func() {
 			})
 
 			It("should allow removing a directory", func() {
-				err := baseFs.Mkdir("test", os.ModeDir)
+				err := baseFs.Mkdir("test", os.ModePerm)
 				Expect(err).NotTo(HaveOccurred())
 
 				err = filtered.Remove("test")
@@ -168,12 +168,12 @@ var _ = Describe("Fs", func() {
 		})
 		paths := []string{}
 
-		err = afero.Walk(filtered, "", func(path string, info fs.FileInfo, err error) error {
+		err = afero.Walk(filtered, ".", func(path string, info fs.FileInfo, err error) error {
 			paths = append(paths, path)
 			return err
 		})
 
 		Expect(err).NotTo(HaveOccurred())
-		Expect(paths).To(ConsistOf("", "test"))
+		Expect(paths).To(ConsistOf(".", "test"))
 	})
 })

@@ -26,7 +26,7 @@ var _ = Describe("Copy", func() {
 
 	It("should copy directories", func() {
 		src := afero.NewMemMapFs()
-		err := src.Mkdir("test", os.ModeDir)
+		err := src.Mkdir("test", os.ModePerm)
 		Expect(err).NotTo(HaveOccurred())
 		dest := afero.NewMemMapFs()
 
@@ -40,7 +40,7 @@ var _ = Describe("Copy", func() {
 
 	It("should copy directories with files", func() {
 		src := afero.NewMemMapFs()
-		err := src.Mkdir("test", os.ModeDir)
+		err := src.Mkdir("test", os.ModePerm)
 		Expect(err).NotTo(HaveOccurred())
 		err = afero.WriteFile(src, "test/test.txt", []byte("testing"), os.ModePerm)
 		Expect(err).NotTo(HaveOccurred())
@@ -74,7 +74,7 @@ var _ = Describe("Copy", func() {
 		src := afero.NewMemMapFs()
 		err := afero.WriteFile(src, "test.txt", []byte("testing"), os.ModePerm)
 		Expect(err).NotTo(HaveOccurred())
-		err = src.MkdirAll("test/other", os.ModeDir)
+		err = src.MkdirAll("test/other", os.ModePerm)
 		Expect(err).NotTo(HaveOccurred())
 		err = afero.WriteFile(src, "test/test2.txt", []byte("testing2"), os.ModePerm)
 		Expect(err).NotTo(HaveOccurred())

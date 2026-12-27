@@ -18,7 +18,7 @@ var _ = Describe("Copy", func() {
 
 		err := internal.Copy(src, dest)
 
-		Expect(err).To(MatchError("open blah: file does not exist"))
+		Expect(err).To(MatchError("open /blah: file does not exist"))
 	})
 
 	It("should create dest when it doesn't exist", func() {
@@ -49,7 +49,7 @@ var _ = Describe("Copy", func() {
 
 	It("should copy directories", func() {
 		src := afero.NewMemMapFs()
-		err := src.Mkdir("test", os.ModeDir)
+		err := src.Mkdir("test", os.ModePerm)
 		Expect(err).NotTo(HaveOccurred())
 		dest := afero.NewMemMapFs()
 
@@ -63,7 +63,7 @@ var _ = Describe("Copy", func() {
 
 	It("should copy directories with files", func() {
 		src := afero.NewMemMapFs()
-		err := src.Mkdir("test", os.ModeDir)
+		err := src.Mkdir("test", os.ModePerm)
 		Expect(err).NotTo(HaveOccurred())
 		err = afero.WriteFile(src, "test/test.txt", []byte("testing"), os.ModePerm)
 		Expect(err).NotTo(HaveOccurred())
@@ -97,7 +97,7 @@ var _ = Describe("Copy", func() {
 		src := afero.NewMemMapFs()
 		err := afero.WriteFile(src, "test.txt", []byte("testing"), os.ModePerm)
 		Expect(err).NotTo(HaveOccurred())
-		err = src.MkdirAll("test/other", os.ModeDir)
+		err = src.MkdirAll("test/other", os.ModePerm)
 		Expect(err).NotTo(HaveOccurred())
 		err = afero.WriteFile(src, "test/test2.txt", []byte("testing2"), os.ModePerm)
 		Expect(err).NotTo(HaveOccurred())
@@ -118,4 +118,32 @@ var _ = Describe("Copy", func() {
 		Expect(stat.IsDir()).To(BeTrueBecause("the second directory is created"))
 		Expect(dest).To(gfs.ContainFileWithBytes("test/other/test3.txt", []byte("testing3")))
 	})
+
+	It("should error when dest rejects a file", func() {
+		src := afero.NewMemMapFs()
+		Expect(afero.WriteFile(src, "test.txt", []byte("testing"), os.ModePerm)).To(Succeed())
+		dest := afero.NewReadOnlyFs(afero.NewMemMapFs())
+
+		err := internal.Copy(src, dest)
+
+		Expect(err).To(MatchError(ContainSubstring("create test.txt")))
+	})
+
+	It("should error when a src file can't be opened", func() {
+		src := failOpen{afero.NewMemMapFs()}
+		Expect(afero.WriteFile(src, "test.txt", []byte("testing"), os.ModePerm)).To(Succeed())
+
+		err := internal.Copy(src, afero.NewMemMapFs())
+
+		Expect(err).To(MatchError(os.ErrPermission))
+	})
 })
+
+type failOpen struct{ afero.Fs }
+
+func (f failOpen) Open(name string) (afero.File, error) {
+	if name == "test.txt" {
+		return nil, os.ErrPermission
+	}
+	return f.Fs.Open(name)
+}
