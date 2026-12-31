@@ -4,7 +4,7 @@ import (
 	"io/fs"
 	"syscall"
 
-	"github.com/google/go-github/v86/github"
+	"github.com/google/go-github/v94/github"
 	"github.com/unmango/aferox/github/ghpath"
 	"github.com/unmango/aferox/github/internal"
 )
@@ -39,7 +39,10 @@ func (d *Directory) ReadAt(p []byte, off int64) (n int, err error) {
 
 // Readdir implements afero.File.
 func (d *Directory) Readdir(count int) ([]fs.FileInfo, error) {
-	length := min(count, len(d.content))
+	length := len(d.content)
+	if count > 0 {
+		length = min(count, length)
+	}
 	files := make([]fs.FileInfo, length)
 
 	for i := 0; i < length; i++ {

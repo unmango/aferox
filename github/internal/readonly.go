@@ -1,12 +1,19 @@
 package internal
 
 import (
+	"os"
 	"syscall"
 
 	"github.com/spf13/afero"
 )
 
-type ReadOnlyFs = afero.ReadOnlyFs
+// ReadOnlyFs rejects every write. Embedders supply Open, OpenFile and Stat.
+type ReadOnlyFs struct{ afero.ReadOnlyFs }
+
+// MkdirAll implements afero.Fs. The embedded afero.ReadOnlyFs has no source to stat.
+func (ReadOnlyFs) MkdirAll(string, os.FileMode) error {
+	return syscall.EPERM
+}
 
 type ReadOnlyFile struct{}
 

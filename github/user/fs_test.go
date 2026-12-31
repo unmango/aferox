@@ -3,7 +3,6 @@ package user_test
 import (
 	"os"
 
-	"github.com/google/go-github/v86/github"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 
@@ -12,7 +11,6 @@ import (
 
 var _ = Describe("Fs", func() {
 	It("should open user", func() {
-		client := github.NewClient(nil)
 		fs := user.NewFs(client)
 
 		user, err := fs.Open("UnstoppableMango")
@@ -22,7 +20,6 @@ var _ = Describe("Fs", func() {
 	})
 
 	It("should open user file", func() {
-		client := github.NewClient(nil)
 		fs := user.NewFs(client)
 
 		user, err := fs.OpenFile("UnstoppableMango", 69, os.ModePerm)
@@ -32,7 +29,6 @@ var _ = Describe("Fs", func() {
 	})
 
 	It("should stat user", func() {
-		client := github.NewClient(nil)
 		fs := user.NewFs(client)
 
 		user, err := fs.Stat("UnstoppableMango")
@@ -50,9 +46,9 @@ var _ = Describe("Fs", func() {
 		Expect(err).To(MatchError("operation not permitted"))
 		err = fs.Chown("doesn't matter", 420, 69)
 		Expect(err).To(MatchError("operation not permitted"))
-		err = fs.Mkdir("doesn't matter", os.ModeDir)
+		err = fs.Mkdir("doesn't matter", os.ModePerm)
 		Expect(err).To(MatchError("operation not permitted"))
-		err = fs.MkdirAll("doesn't matter", os.ModeDir)
+		err = fs.MkdirAll("doesn't matter", os.ModePerm)
 		Expect(err).To(MatchError("operation not permitted"))
 		err = fs.Remove("doesn't matter")
 		Expect(err).To(MatchError("operation not permitted"))

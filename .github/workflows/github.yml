@@ -49,7 +49,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: unmango/actions/setup-nix@e8bbcbd12a2c521c5cb36957c00a7a8f4fe2e766 # v2.0.0
+      - uses: unmango/actions/setup-nix@6f2dc16a5ad7e9f39b136c6675ea95873e20bb0a # v2.1.1
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
 

@@ -11,6 +11,7 @@
     in
     {
       packages.aferox-github = buildGoApplication {
+        enableParallelBuilding = true;
         pname = "aferox-github";
         version = "0.0.5";
         src = lib.cleanSource ./.;

@@ -35,7 +35,7 @@ The `github` package adds multiple implementations of `afero.Fs` for interacting
 In general it can turn a GitHub url into an `afero.Fs`.
 
 ```go
-fs := github.NewFs(github.NewClient(nil))
+fs := github.NewFs(nil) // Reads GITHUB_TOKEN
 
 file, _ := fs.Open("https://github.com/unmango")
 

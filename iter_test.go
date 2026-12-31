@@ -22,10 +22,10 @@ var _ = Describe("Iter", func() {
 	It("should iterate over an empty fs", func() {
 		fs := afero.NewMemMapFs()
 
-		seq := aferox.Iter(fs, "")
+		seq := aferox.Iter(fs, ".")
 
 		a, b, c := slices.Collect3(seq)
-		Expect(a).To(ConsistOf("")) // root dir
+		Expect(a).To(ConsistOf(".")) // root dir
 		Expect(b).To(HaveLen(1))
 		Expect(b[0].Name()).To(Equal(""))
 		Expect(c).To(ConsistOf(nil))
@@ -34,7 +34,7 @@ var _ = Describe("Iter", func() {
 	It("should skip root when iterating over an empty fs", func() {
 		fs := afero.NewMemMapFs()
 
-		seq := aferox.Iter(fs, "", aferox.SkipDirs)
+		seq := aferox.Iter(fs, ".", aferox.SkipDirs)
 
 		a, b, c := slices.Collect3(seq)
 		Expect(a).To(BeEmpty())
@@ -47,10 +47,10 @@ var _ = Describe("Iter", func() {
 		_, err := fs.Create("test.txt")
 		Expect(err).NotTo(HaveOccurred())
 
-		seq := aferox.Iter(fs, "")
+		seq := aferox.Iter(fs, ".")
 
 		a, b, c := slices.Collect3(seq)
-		Expect(a).To(ConsistOf("", "test.txt"))
+		Expect(a).To(ConsistOf(".", "test.txt"))
 		Expect(b).To(HaveLen(2))
 		Expect(b[0].Name()).To(Equal(""))
 		Expect(b[1].Name()).To(Equal("test.txt"))
@@ -59,13 +59,13 @@ var _ = Describe("Iter", func() {
 
 	It("should iterate over directories", func() {
 		fs := afero.NewMemMapFs()
-		err := fs.Mkdir("test", os.ModeDir)
+		err := fs.Mkdir("test", os.ModePerm)
 		Expect(err).NotTo(HaveOccurred())
 
-		seq := aferox.Iter(fs, "")
+		seq := aferox.Iter(fs, ".")
 
 		a, b, c := slices.Collect3(seq)
-		Expect(a).To(ConsistOf("", "test"))
+		Expect(a).To(ConsistOf(".", "test"))
 		Expect(b).To(HaveLen(2))
 		Expect(b[0].Name()).To(Equal(""))
 		Expect(b[1].Name()).To(Equal("test"))
@@ -78,10 +78,10 @@ var _ = Describe("Iter", func() {
 		_, err := fs.Create("test.txt")
 		Expect(err).NotTo(HaveOccurred())
 
-		seq := aferox.Iter(fs, "", aferox.ContinueOnError)
+		seq := aferox.Iter(fs, ".", aferox.ContinueOnError)
 
 		a, _, _ := slices.Collect3(seq)
-		Expect(a).To(ConsistOf("", ""))
+		Expect(a).To(ConsistOf(".", "."))
 	})
 
 	It("should filter errors when FilterErrors is provided", func() {
@@ -93,7 +93,7 @@ var _ = Describe("Iter", func() {
 			return nil
 		}
 
-		seq := aferox.Iter(fs, "", aferox.FilterErrors(filter))
+		seq := aferox.Iter(fs, ".", aferox.FilterErrors(filter))
 
 		a, _, _ := slices.Collect3(seq)
 		Expect(a).NotTo(BeEmpty())
@@ -105,7 +105,7 @@ var _ = Describe("Iter", func() {
 		Expect(err).NotTo(HaveOccurred())
 
 		count := 0
-		seq := aferox.Iter(fs, "")
+		seq := aferox.Iter(fs, ".")
 		seq(func(path string, info os.FileInfo, err error) bool {
 			count++
 			return false
