@@ -5,7 +5,7 @@ go 1.26.7
 tool github.com/onsi/ginkgo/v2/ginkgo
 
 require (
-	github.com/onsi/ginkgo/v2 v2.40.5
+	github.com/onsi/ginkgo/v2 v2.41.0
 	github.com/onsi/gomega v1.47.6
 	github.com/sabhiram/go-gitignore v0.0.0-20210923224102-525f6e181f06
 	github.com/spf13/afero v1.16.1

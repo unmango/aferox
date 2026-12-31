@@ -8,7 +8,7 @@ require (
 	charm.land/log/v2 v2.0.1
 	github.com/google/go-github/v94 v94.0.0
 	github.com/goware/urlx v0.3.2
-	github.com/onsi/ginkgo/v2 v2.40.5
+	github.com/onsi/ginkgo/v2 v2.41.0
 	github.com/onsi/gomega v1.47.6
 	github.com/spf13/afero v1.16.1
 )
