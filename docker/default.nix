@@ -10,6 +10,7 @@
       inherit (inputs'.gomod2nix.legacyPackages) buildGoApplication;
 
       docker = buildGoApplication {
+        enableParallelBuilding = true;
         pname = "aferox-docker";
         version = "0.0.3";
         src = lib.cleanSource ./.;

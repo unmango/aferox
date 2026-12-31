@@ -11,6 +11,7 @@
     in
     {
       packages.aferox-gitignore = buildGoApplication {
+        enableParallelBuilding = true;
         pname = "aferox-gitignore";
         version = "0.0.1";
         src = lib.cleanSource ./.;

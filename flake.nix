@@ -56,6 +56,7 @@
           go = pkgs.go_1_26;
 
           aferox = buildGoApplication {
+            enableParallelBuilding = true;
             pname = "aferox";
             version = "0.3.3";
             src = lib.cleanSource ./.;

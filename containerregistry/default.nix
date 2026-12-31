@@ -11,6 +11,7 @@
     in
     {
       packages.aferox-containerregistry = buildGoApplication {
+        enableParallelBuilding = true;
         pname = "aferox-containerregistry";
         version = "0.0.1";
         src = lib.cleanSource ./.;
