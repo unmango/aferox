@@ -6,7 +6,7 @@ tool github.com/onsi/ginkgo/v2/ginkgo
 
 require (
 	github.com/docker/docker v28.5.2+incompatible
-	github.com/onsi/ginkgo/v2 v2.40.5
+	github.com/onsi/ginkgo/v2 v2.41.0
 	github.com/onsi/gomega v1.47.6
 	github.com/spf13/afero v1.16.1
 	github.com/testcontainers/testcontainers-go v0.45.0

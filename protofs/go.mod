@@ -7,7 +7,7 @@ tool github.com/onsi/ginkgo/v2/ginkgo
 require (
 	buf.build/gen/go/unmango/protofs/grpc/go v1.6.2-20261121000700-2554c633744a.1
 	buf.build/gen/go/unmango/protofs/protocolbuffers/go v1.36.12-20261121000700-2554c633744a.2
-	github.com/onsi/ginkgo/v2 v2.40.5
+	github.com/onsi/ginkgo/v2 v2.41.0
 	github.com/onsi/gomega v1.47.6
 	github.com/spf13/afero v1.16.1
 	google.golang.org/grpc v1.86.0
